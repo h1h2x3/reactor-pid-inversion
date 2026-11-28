@@ -141,35 +141,33 @@ def fit_and_reproduce(fname, k, t0, t1, mode='transient'):
     dsteps = 4 if k == 'A' else 3
 
     if mode == 'transient':
-        # 纯闭环二阶热滞后 + PID 积分/比例反馈自发产生 35~45 min 周期正弦振荡（a_cool = 0，完全不靠外部正弦驱动！）
-        # params: [c_scale, m_I, m_D, kh, t1, t2, qc0, t3, t4, d0, tact, tau_f, u0, i0_off, a_cool, per_cool, phi_cool]
+        # 严格锁死照片原始 PID（c_scale=100, m_I=1.0, m_D=1.0，即严格 Kc=100/P, Ti=I, Td=D，绝不修改任何 PID 参数！）
+        # 纯靠闭环二阶热滞后 + 照片原值 PID 反馈自发产生 35~45 min 周期正弦振荡（a_cool = 0，完全不靠外部正弦驱动）
         u0_init = 38.0
         d0_init = float(np.median(to - tr))
-        x0 = np.array([100.0, 0.75, 0.35, 0.22, 900.0, 3000.0, 0.05, 650.0, 8000.0,
+        x0 = np.array([100.0, 1.0, 1.0, 0.22, 900.0, 3000.0, 0.05, 650.0, 8000.0,
                        d0_init, 240.0, 60.0, u0_init, 0.0, 1e-5, 120.0, 0.0])
-        lo = np.array([60.0, 0.25, 0.05, 0.04, 150.0, 400.0, 0.005, 180.0, 1000.0,
+        lo = np.array([99.999, 0.99999, 0.99999, 0.04, 150.0, 400.0, 0.005, 180.0, 1000.0,
                        d0_init - 5.0, 40.0, 15.0, 2.0, -15.0, 0.0, 119.0, -0.1])
-        hi = np.array([160.0, 1.60, 1.20, 0.80, 5000.0, 50000.0, 0.25, 2200.0, 1e6,
+        hi = np.array([100.001, 1.00001, 1.00001, 0.80, 5000.0, 50000.0, 0.25, 2200.0, 1e6,
                        d0_init + 5.0, 900.0, 240.0, umax - 2.0, 15.0, 1e-4, 121.0, 0.1])
         quant = 0.0
     else:
-        # 18小时 120min 周期持续等幅正弦极限环：
-        # 在稳态平衡点 (Tr_bar, To_bar, Ta_bar) 处，强制 qc0 满足热平衡 dTo/dt = 0，消除前100分钟的虚假初值掉温坑！
+        # 18小时 120min 周期持续等幅正弦极限环：同样严格锁死照片原始 PID（c_scale=100, m_I=1.0, m_D=1.0）
         tr_b, to_b, ta_b = float(np.mean(tr)), float(np.mean(to)), float(np.mean(ta))
         d0_init = float(to_b - tr_b)
         u0_init = 42.0
-        # 用 FFT 自动提取实测油温的主正弦周期（约 120 min）作为初值
         to_det = to - np.mean(to)
         freqs = np.fft.rfftfreq(len(to_det), d=10.0 / 60.0)
         pws = np.abs(np.fft.rfft(to_det))
         valid_f = (freqs >= 1.0 / 160.0) & (freqs <= 1.0 / 80.0)
         per_init = float(1.0 / freqs[valid_f][np.argmax(pws[valid_f])]) if valid_f.any() else 120.0
 
-        x0 = np.array([93.3, 1.0, 0.70, 0.30, 1200.0, 5000.0, 0.08, 700.0, 50000.0,
+        x0 = np.array([100.0, 1.0, 1.0, 0.30, 1200.0, 5000.0, 0.08, 700.0, 50000.0,
                        d0_init, 180.0, 60.0, u0_init, 0.0, 0.0005, per_init, 0.0])
-        lo = np.array([65.0, 0.4, 0.20, 0.10, 300.0, 1000.0, 0.01, 300.0, 10000.0,
+        lo = np.array([99.999, 0.99999, 0.99999, 0.10, 300.0, 1000.0, 0.01, 300.0, 10000.0,
                        d0_init - 0.8, 30.0, 15.0, 20.0, -0.5, 0.00002, per_init - 5.0, -np.pi])
-        hi = np.array([140.0, 1.8, 1.30, 0.60, 6000.0, 80000.0, 0.25, 1600.0, 1e6,
+        hi = np.array([100.001, 1.00001, 1.00001, 0.60, 6000.0, 80000.0, 0.25, 1600.0, 1e6,
                        d0_init + 0.8, 500.0, 150.0, 65.0, 0.5, 0.0025, per_init + 5.0, np.pi])
         quant = 0.01
 
@@ -283,7 +281,7 @@ def main():
                  label=f'★ 反演公式复现 To (RMSE={R["to_rmse"]:.3f}°C, R²={R["to_r2"]:.2f})')
         ax1.plot(tm, R['yto_fix'], color='#059669', ls='--', lw=1.4,
                  label='改用推荐PID后的油浴温度 To')
-        ax1.set_title(f'反演控制律: Kc={R["Kc_eff"]:.2f}%/°C, Ti={R["Ti_eff"]:.0f}s, Td={R["Td_eff"]:.0f}s\n[中：油浴温度 To 振荡复现]',
+        ax1.set_title(f'严格锁死照片原值: P={Pk["P"]}, I={int(Pk["I"])}s, D={Pk["D"]}s (Kc={R["Kc_eff"]:.2f}%/°C)\n[中：油浴温度 To 振荡复现]',
                       fontsize=9.5, fontweight='bold')
         ax1.set_xlabel('实验时间 (min)'); ax1.set_ylabel('油浴温度 To (°C)')
         ax1.legend(fontsize=7.8, loc='best'); ax1.grid(alpha=0.3)
