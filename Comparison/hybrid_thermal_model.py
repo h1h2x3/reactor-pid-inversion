@@ -190,10 +190,10 @@ def eval_hybrid_on_window(th, ctrl, umax, dsteps, A_seg, prefix_pts=90, calibrat
             th_use[7] = float(np.clip(d0_est, -5.0, 22.0))
 
     grid_u = np.linspace(0.5, umax - 0.5, 25)
-    # 若前 15 分钟已经处于全速大升温 (sp - tr > 15°C)，控制器必然处于或接近满功率上限 umax，
-    # 不应在低温冷态段把 u0 拟合得很小（否则会导致积分项 I0 被初始化为巨大的负数，提前刹停升温！）
-    if np.median(Pre['sp'] - Pre['tr']) > 12.0:
-        grid_u = np.linspace(0.55 * umax, umax, 15)
+    # 针对 Oct 23-24 这种在 52°C 半途启动、且油温在前 15 分钟已经以 >1.5°C/min 猛升的实验，
+    # 起点加热功率必然已经大于 0.45*umax（避免在短前缀上选出 u0≈0 导致 I0 为大负数而提前刹停）
+    if (Pre['to'][min(30, len(Pre['to']) - 1)] - Pre['to'][0]) > 6.0 and Pre['tr'][0] > 40.0:
+        grid_u = np.linspace(0.45 * umax, umax - 0.5, 18)
     best_u, best_l = grid_u[0], 1e18
     for u_try in grid_u:
         ytr, yto, _ = sim_hybrid(th_use, Kc, Ti, Td, umax, dsteps, 60.0,
