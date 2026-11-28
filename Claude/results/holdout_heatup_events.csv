@@ -1,0 +1,25 @@
+﻿kettle,model,file,target,overshoot_meas,overshoot_model,t_reach_meas_min,t_reach_model_min,tpeak_meas_min,tpeak_model_min
+A,nominal,"Data, date October 23-24, 2026",85.0,6.5,-0.01,20.0,94.5,46.0,185.17
+A,nominal,"Data. Date. October 25-26, 2026",85.0,2.1,2.6,61.5,65.17,75.67,78.17
+A,nominal,"Data, Date October 26, 2026",90.0,3.23,3.53,64.17,67.0,77.33,81.5
+A,band,"Data, date October 23-24, 2026",85.0,6.5,-0.06,20.0,26.0,46.0,185.17
+A,band,"Data. Date. October 25-26, 2026",85.0,2.1,2.56,61.5,63.33,75.67,74.83
+A,band,"Data, Date October 26, 2026",90.0,3.23,4.47,64.17,63.5,77.33,78.0
+A,gain,"Data, date October 23-24, 2026",85.0,6.5,-0.01,20.0,102.17,46.0,183.67
+A,gain,"Data. Date. October 25-26, 2026",85.0,2.1,-0.0,61.5,130.67,75.67,215.83
+A,gain,"Data, Date October 26, 2026",90.0,3.23,0.85,64.17,82.5,77.33,87.0
+A,free,"Data, date October 23-24, 2026",85.0,6.5,5.87,20.0,16.83,46.0,30.0
+A,free,"Data. Date. October 25-26, 2026",85.0,2.1,2.78,61.5,62.17,75.67,74.17
+A,free,"Data, Date October 26, 2026",90.0,3.23,3.34,64.17,64.83,77.33,77.83
+B,nominal,"Data, date October 23-24, 2026",85.0,1.3,2.57,14.67,25.33,25.17,41.5
+B,nominal,"Data. Date. October 25-26, 2026",85.0,6.9,2.05,54.17,69.83,160.83,85.67
+B,nominal,"Data, Date October 26, 2026",90.0,1.3,2.29,57.83,68.33,74.5,81.67
+B,band,"Data, date October 23-24, 2026",85.0,1.3,1.79,14.67,27.67,25.17,42.5
+B,band,"Data. Date. October 25-26, 2026",85.0,6.9,0.73,54.17,73.17,160.83,85.5
+B,band,"Data, Date October 26, 2026",90.0,1.3,3.62,57.83,63.33,74.5,79.33
+B,gain,"Data, date October 23-24, 2026",85.0,1.3,1.45,14.67,29.83,25.17,45.83
+B,gain,"Data. Date. October 25-26, 2026",85.0,6.9,2.36,54.17,69.83,160.83,89.0
+B,gain,"Data, Date October 26, 2026",90.0,1.3,1.54,57.83,71.33,74.5,83.17
+B,free,"Data, date October 23-24, 2026",85.0,1.3,0.96,14.67,32.67,25.17,47.0
+B,free,"Data. Date. October 25-26, 2026",85.0,6.9,2.41,54.17,69.33,160.83,87.17
+B,free,"Data, Date October 26, 2026",90.0,1.3,4.15,57.83,63.83,74.5,81.17
