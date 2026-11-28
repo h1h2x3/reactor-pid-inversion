@@ -64,7 +64,7 @@ with open(os.path.join(COMP_REPO, 'algorithm_comparison.json'), 'w', encoding='u
 shutil.copyfile(os.path.join(COMP_REPO, 'algorithm_comparison.json'),
                 os.path.join(COMP_LOCAL, 'algorithm_comparison.json'))
 
-md_report = f"""# `Claude` 方案 vs `mycode2/antigravity` 方案：算法、代码与反演结果全景对比报告
+md_report = r"""# `Claude` 方案 vs `mycode2/antigravity` 方案：算法、代码与反演结果全景对比报告
 
 本目录（`Comparison/`）保存将本次新实现的 **`Claude` 灰箱闭环反演方案** 与仓库 `h1h2x3/mycode2/antigravity` 中的 **`Antigravity` 三阶段反演方案** 进行**代码级算法对比、反演参数对照与同一留出集同场盲测**的全部结果。
 
@@ -150,7 +150,7 @@ md_report = f"""# `Claude` 方案 vs `mycode2/antigravity` 方案：算法、代
 """
 
 with open(os.path.join(COMP_REPO, 'COMPARISON_REPORT.md'), 'w', encoding='utf-8') as f:
-    f.write(md_report)
+    f.write(md_report.replace('{{', '{').replace('}}', '}'))
 shutil.copyfile(os.path.join(COMP_REPO, 'COMPARISON_REPORT.md'),
                 os.path.join(COMP_LOCAL, 'COMPARISON_REPORT.md'))
 
