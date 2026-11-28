@@ -165,12 +165,12 @@ def fit_and_reproduce(fname, k, t0, t1, mode='transient'):
         valid_f = (freqs >= 1.0 / 160.0) & (freqs <= 1.0 / 80.0)
         per_init = float(1.0 / freqs[valid_f][np.argmax(pws[valid_f])]) if valid_f.any() else 120.0
 
-        x0 = np.array([93.3, 1.0, 0.70, 0.30, 1200.0, 5000.0, 0.08, 520.0, 50000.0,
-                       d0_init, 180.0, 60.0, u0_init, 0.0, 0.0020, per_init, 0.0])
-        lo = np.array([65.0, 0.4, 0.20, 0.10, 300.0, 1000.0, 0.01, 180.0, 10000.0,
-                       d0_init - 0.8, 30.0, 15.0, 20.0, -2.0, 0.0001, per_init - 6.0, -np.pi])
-        hi = np.array([140.0, 1.8, 1.30, 0.60, 6000.0, 80000.0, 0.25, 1100.0, 1e6,
-                       d0_init + 0.8, 500.0, 150.0, 65.0, 2.0, 0.015, per_init + 6.0, np.pi])
+        x0 = np.array([93.3, 1.0, 0.70, 0.30, 1200.0, 5000.0, 0.08, 700.0, 50000.0,
+                       d0_init, 180.0, 60.0, u0_init, 0.0, 0.0005, per_init, 0.0])
+        lo = np.array([65.0, 0.4, 0.20, 0.10, 300.0, 1000.0, 0.01, 300.0, 10000.0,
+                       d0_init - 0.8, 30.0, 15.0, 20.0, -0.5, 0.00002, per_init - 5.0, -np.pi])
+        hi = np.array([140.0, 1.8, 1.30, 0.60, 6000.0, 80000.0, 0.25, 1600.0, 1e6,
+                       d0_init + 0.8, 500.0, 150.0, 65.0, 0.5, 0.0025, per_init + 5.0, np.pi])
         quant = 0.01
 
     def res_fn(x):
@@ -180,8 +180,8 @@ def fit_and_reproduce(fname, k, t0, t1, mode='transient'):
             xx[6] = xx[3] * xx[12] / 100.0 - (to_b - tr_b) / xx[4] - (to_b - ta_b) / xx[5]
             xx[9] = (to_b - tr_b) - (xx[7] / xx[8]) * (tr_b - ta_b)
         ytr, yto, _ = sim_osc_closed_loop(xx, P_pan, I_pan, D_pan, umax, dsteps, quant, sp, tr, to, ta)
-        w_tr = 0.08 if mode != 'transient' else 0.12
-        w_to = 0.25 if mode != 'transient' else 0.45
+        w_tr = 0.04 if mode != 'transient' else 0.12
+        w_to = 0.35 if mode != 'transient' else 0.45
         r_tr = (ytr - tr) / w_tr
         r_to = (yto - to) / w_to
         return np.concatenate([r_tr, r_to])
@@ -235,9 +235,9 @@ def main():
          'Case 1：10月6日 B釜 (SP=50°C, 常压未注气段) —— 平衡后连续 4 个周期 (T≈44 min) 自发正弦振荡'),
         ('Data. Date oCTOBER 6, 2026.csv', 'A', 120, 320, 'transient',
          'Case 2：10月6日 A釜 (SP=50°C) —— 平衡后连续 4 个周期 (T≈36 min) 阻尼正弦振荡'),
-        ('Data. september 18-19. 2026.csv', 'A', 65, 1180, 'limit_cycle',
+        ('Data. september 18-19. 2026.csv', 'A', 100, 1180, 'limit_cycle',
          'Case 3：9月18-19日 A釜 (SP=80°C, 12.9 MPa) —— 平衡后长达 18 小时、连续 9 个周期 (T≈120 min) 等幅振荡'),
-        ('Data. date october 5, 2026.csv', 'A', 435, 1280, 'limit_cycle',
+        ('Data. date october 5, 2026.csv', 'A', 475, 1280, 'limit_cycle',
          'Case 4：10月5日 A釜 (SP=65°C, 13.3 MPa) —— 平衡后长达 14 小时、连续 7 个周期 (T≈120 min) 等幅振荡'),
     ]
 
